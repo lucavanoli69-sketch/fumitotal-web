@@ -57,16 +57,20 @@
   <main>
     <!-- HERO SECTION -->
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="container hero-container">
         <div class="hero-content">
-          <h1 class="hero-title">Control profesional de plagas y <span>fumigaciones</span></h1>
+          <div class="hero-brand-tag">
+            <span>FumiTotal • Control profesional de plagas</span>
+          </div>
+          <h1 class="hero-title">¡LA REAL <span>SOLUCIÓN!</span></h1>
+          <p class="hero-subtitle">Control profesional de plagas y fumigaciones</p>
           <p class="hero-description">
             En FumiTotal brindamos soluciones directas y personalizadas para la prevención y el control de plagas en hogares, comercios e industrias. Evaluamos cada caso para aplicar el tratamiento adecuado.
           </p>
           <div class="hero-actions">
             <a href="#contacto" class="btn btn-primary">
               Solicitar presupuesto
-              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
             </a>
@@ -87,14 +91,59 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="hero-visual">
-          <div class="hero-photo-wrapper">
-            <img src="img/roedores.jpg" alt="Evaluación técnica e inspección de plagas" class="hero-photo-img">
-            <div class="hero-photo-caption">
-              <span>Inspección y diagnóstico profesional</span>
-              <strong>FumiTotal</strong>
+    <!-- PERMISOS Y HABILITACIONES -->
+    <section id="permisos" class="section section-permits">
+      <div class="container">
+        <div class="permits-grid">
+          <div class="permits-content">
+            <span class="section-eyebrow">Respaldo oficial</span>
+            <h2 class="section-title">Permisos y habilitaciones</h2>
+            <p class="permits-lead">
+              En FumiTotal trabajamos en cumplimiento con las habilitaciones correspondientes ante la <strong>Intendencia de Montevideo</strong> y el <strong>Ministerio de Salud Pública</strong>.
+            </p>
+            <p class="permits-text">
+              Cada servicio se ejecuta con criterio técnico y respaldo formal, garantizando responsabilidad y confianza tanto en viviendas particulares como en comercios, oficinas y establecimientos industriales.
+            </p>
+            <div class="permits-badges">
+              <div class="permit-badge-item">
+                <span class="permit-check" aria-hidden="true">✓</span>
+                <span>Intendencia de Montevideo</span>
+              </div>
+              <div class="permit-badge-item">
+                <span class="permit-check" aria-hidden="true">✓</span>
+                <span>Ministerio de Salud Pública</span>
+              </div>
             </div>
+          </div>
+
+          <div class="permits-visual">
+            <button
+              type="button"
+              class="permits-card"
+              id="permits-zoom-trigger"
+              aria-label="Ampliar imagen de permisos y habilitaciones de FumiTotal"
+            >
+              <div class="permits-img-frame">
+                <img
+                  src="img/permisos.jfif"
+                  alt="Habilitaciones oficiales de FumiTotal ante la Intendencia de Montevideo y el Ministerio de Salud Pública"
+                  class="permits-img"
+                  loading="lazy"
+                >
+              </div>
+              <div class="permits-card-caption">
+                <span>Habilitaciones vigentes</span>
+                <span class="permits-zoom-hint">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0zM11 8v6m-3-3h6"></path>
+                  </svg>
+                  Ampliar
+                </span>
+              </div>
+            </button>
           </div>
         </div>
       </div>
@@ -591,6 +640,28 @@
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.15C10.57 20.15 9.12 19.75 7.85 19L7.55 18.82L4.43 19.64L5.26 16.6L5.06 16.29C4.24 14.98 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.69 12.05 3.69C14.25 3.69 16.31 4.55 17.87 6.11C19.42 7.67 20.28 9.73 20.28 11.93C20.27 16.47 16.59 20.15 12.05 20.15ZM16.57 14.46C16.32 14.33 15.1 13.73 14.87 13.65C14.65 13.57 14.48 13.52 14.32 13.77C14.15 14.02 13.68 14.57 13.54 14.73C13.39 14.9 13.25 14.92 13 14.8C12.75 14.67 11.94 14.41 10.98 13.55C10.23 12.88 9.73 12.05 9.58 11.8C9.44 11.55 9.56 11.41 9.69 11.29C9.8 11.18 9.94 11 10.06 10.85C10.19 10.71 10.23 10.61 10.31 10.44C10.39 10.28 10.35 10.13 10.29 10.01C10.23 9.88 9.73 8.65 9.52 8.16C9.32 7.67 9.12 7.74 8.97 7.73C8.83 7.72 8.66 7.72 8.5 7.72C8.33 7.72 8.06 7.78 7.83 8.03C7.6 8.28 6.95 8.89 6.95 10.12C6.95 11.35 7.85 12.54 7.97 12.7C8.1 12.87 9.74 15.39 12.24 16.47C12.84 16.73 13.3 16.88 13.66 17C14.26 17.19 14.81 17.16 15.25 17.1C15.74 17.03 16.76 16.48 16.97 15.89C17.18 15.3 17.18 14.8 17.12 14.7C17.06 14.59 16.89 14.53 16.57 14.46Z"/>
     </svg>
   </a>
+
+  <!-- Modal / Lightbox para ampliar imagen de permisos -->
+  <div id="image-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <span id="lightbox-title" class="lightbox-title">Permisos y habilitaciones — FumiTotal</span>
+        <button type="button" class="lightbox-close" aria-label="Cerrar imagen ampliada" data-lightbox-close>
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img
+          src="img/permisos.jfif"
+          alt="Habilitaciones oficiales de FumiTotal: Intendencia de Montevideo y Ministerio de Salud Pública"
+          class="lightbox-img"
+        >
+      </div>
+    </div>
+  </div>
 
   <!-- Script Principal -->
   <script src="js/main.js"></script>

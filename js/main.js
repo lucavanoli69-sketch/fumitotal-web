@@ -106,4 +106,38 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // --- 5. Lightbox para ampliar Permisos y Habilitaciones ---
+  const lightbox = document.getElementById('image-lightbox');
+  const zoomTrigger = document.getElementById('permits-zoom-trigger');
+
+  if (lightbox && zoomTrigger) {
+    const closeTargets = lightbox.querySelectorAll('[data-lightbox-close]');
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+
+    const openLightbox = () => {
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    };
+
+    const closeLightbox = () => {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      zoomTrigger.focus();
+    };
+
+    zoomTrigger.addEventListener('click', openLightbox);
+
+    closeTargets.forEach(el => {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.hidden) {
+        closeLightbox();
+      }
+    });
+  }
 });
