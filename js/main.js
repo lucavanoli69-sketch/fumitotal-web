@@ -48,13 +48,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 3. Formulario de Contacto (Netlify Forms & Feedback en vivo) ---
+  // --- 3. Formulario de Contacto (FormSubmit AJAX & Feedback en vivo) ---
   const contactForm = document.querySelector('#contact-form');
   const formStatus = document.querySelector('.form-status');
+  const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/gerenciacomercialfumitotal@gmail.com';
 
   if (contactForm && formStatus) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
+
+      const formData = new FormData(contactForm);
+
+      // Protección anti-spam con campo oculto honeypot
+      if ((formData.get('bot-field') || '').toString().trim() !== '') {
+        contactForm.reset();
+        return;
+      }
 
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Enviar';
@@ -64,19 +73,39 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.innerHTML = 'Enviando consulta...';
       }
 
-      const formData = new FormData(contactForm);
+      formStatus.className = 'form-status';
+      formStatus.textContent = '';
 
-      fetch('/', {
+      const payload = {
+        nombre: formData.get('nombre') || '',
+        telefono: formData.get('telefono') || '',
+        email: formData.get('email') || '',
+        tipo_plaga: formData.get('tipo_plaga') || '',
+        mensaje: formData.get('mensaje') || '',
+        _replyto: formData.get('email') || '',
+        _subject: 'Nueva consulta desde la web — FumiTotal',
+        _template: 'table',
+        _captcha: 'false'
+      };
+
+      fetch(CONTACT_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString()
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
       })
-      .then((response) => {
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === false || data.success === 'false') {
+          throw new Error(data.message || 'No se pudo enviar el formulario.');
+        }
         formStatus.className = 'form-status success';
         formStatus.textContent = '¡Gracias por comunicarte con FumiTotal! Hemos recibido tu solicitud de presupuesto y te responderemos a la brevedad.';
         contactForm.reset();
       })
-      .catch((error) => {
+      .catch(() => {
         formStatus.className = 'form-status error';
         formStatus.textContent = 'Hubo un inconveniente al enviar tu mensaje. Por favor, intenta de nuevo o comunícate directamente por teléfono/WhatsApp.';
       })
