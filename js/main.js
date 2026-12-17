@@ -48,14 +48,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 3. Formulario de Contacto (FormSubmit AJAX & Feedback en vivo) ---
+  // --- 3. Formulario de Contacto (Netlify Forms AJAX & Feedback en vivo) ---
   const contactForm = document.querySelector('#contact-form');
   const formStatus = document.querySelector('.form-status');
-  const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/gerenciacomercialfumitotal@gmail.com';
 
   if (contactForm && formStatus) {
+    let isSubmitting = false;
+
+    const showFormError = (message, fieldToFocus) => {
+      formStatus.className = 'form-status error';
+      formStatus.textContent = message;
+      if (fieldToFocus && typeof fieldToFocus.focus === 'function') {
+        fieldToFocus.focus();
+      }
+    };
+
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
+
+      if (isSubmitting) return;
 
       const formData = new FormData(contactForm);
 
@@ -65,41 +76,75 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Enviar';
+      const nombreInput = contactForm.querySelector('#nombre');
+      const telefonoInput = contactForm.querySelector('#telefono');
+      const emailInput = contactForm.querySelector('#email');
+      const tipoPlagaSelect = contactForm.querySelector('#tipo-plaga');
 
+      const nombre = (formData.get('nombre') || '').toString().trim();
+      const telefono = (formData.get('telefono') || '').toString().trim();
+      const email = (formData.get('email') || '').toString().trim();
+      const tipoPlaga = (formData.get('tipo_plaga') || '').toString().trim();
+      const mensaje = (formData.get('mensaje') || '').toString().trim();
+
+      if (!nombre) {
+        showFormError('Por favor, ingresá tu nombre y apellido.', nombreInput);
+        return;
+      }
+
+      if (!telefono) {
+        showFormError('Por favor, ingresá un teléfono o WhatsApp de contacto.', telefonoInput);
+        return;
+      }
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFormError('Por favor, ingresá un correo electrónico válido.', emailInput);
+        return;
+      }
+
+      if (!tipoPlaga) {
+        showFormError('Por favor, seleccioná el tipo de plaga o consulta.', tipoPlagaSelect);
+        return;
+      }
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent.trim() : 'Enviar';
+
+      isSubmitting = true;
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = 'Enviando consulta...';
+        submitBtn.textContent = 'Enviando consulta...';
       }
 
       formStatus.className = 'form-status';
       formStatus.textContent = '';
 
-      const payload = {
-        nombre: formData.get('nombre') || '',
-        telefono: formData.get('telefono') || '',
-        email: formData.get('email') || '',
-        tipo_plaga: formData.get('tipo_plaga') || '',
-        mensaje: formData.get('mensaje') || '',
-        _replyto: formData.get('email') || '',
-        _subject: 'Nueva consulta desde la web — FumiTotal',
-        _template: 'table',
-        _captcha: 'false'
-      };
+      const payload = new URLSearchParams();
+      payload.append('form-name', contactForm.getAttribute('name') || 'contacto');
+      payload.append('bot-field', '');
+      payload.append('nombre', nombre);
+      payload.append('telefono', telefono);
+      payload.append('email', email);
+      payload.append('tipo_plaga', tipoPlaga);
+      payload.append('mensaje', mensaje);
 
-      fetch(CONTACT_ENDPOINT, {
+      const submitUrl = contactForm.getAttribute('action') || '/';
+
+      fetch(submitUrl, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          'Content-Type': 'application/x-www-form-urlencoded'
         },
-        body: JSON.stringify(payload)
+        body: payload.toString()
       })
-      .then(async (response) => {
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || data.success === false || data.success === 'false') {
-          throw new Error(data.message || 'No se pudo enviar el formulario.');
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Error al enviar el formulario (${response.status})`);
         }
         formStatus.className = 'form-status success';
         formStatus.textContent = '¡Gracias por comunicarte con FumiTotal! Hemos recibido tu solicitud de presupuesto y te responderemos a la brevedad.';
@@ -107,12 +152,13 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .catch(() => {
         formStatus.className = 'form-status error';
-        formStatus.textContent = 'Hubo un inconveniente al enviar tu mensaje. Por favor, intenta de nuevo o comunícate directamente por teléfono/WhatsApp.';
+        formStatus.textContent = 'Hubo un inconveniente al enviar tu mensaje. Por favor, intentá de nuevo o comunicate directamente por teléfono/WhatsApp.';
       })
       .finally(() => {
+        isSubmitting = false;
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnText;
+          submitBtn.textContent = originalBtnText;
         }
       });
     });
